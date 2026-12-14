@@ -132,3 +132,17 @@ If a PR starts building business logic on top of the API (mapping timr tasks to 
 ## When in doubt
 
 Read [`docs/spec.md`](./docs/spec.md), [`README.md`](./README.md), and the existing `packages/sdk/src/client.ts`. Match the style that's already there rather than inventing new patterns.
+
+## Stack migration: next time you touch this repo
+
+Do these steps with your next change here. Each step is small and can go into its own PR.
+
+1. Upgrade TypeScript from 5 to the newest stable release (7) with a TS 7-ready tsconfig; keep `typescript` as the TypeScript 6 package only where a tool needs the compiler API.
+2. Replace the `tsc --noEmit` lint script with oxlint and type-aware rules (`oxlint-tsgolint`).
+3. Format with oxfmt.
+4. Replace tsup with tsdown in the three packages.
+5. Upgrade Vitest to 5.
+6. Move pnpm from 10.32.1 to 12 (`packageManager` in package.json, `version` in the CI and release workflows).
+7. Set `engines.node` of the published packages to the oldest supported Node LTS (today 22). Test that floor and the newest Node in CI.
+8. Move knip and dependency-cruiser from `warn-checks` to `checks` in `.github/workflows/ci.yml`
+   after two weeks in warn mode with fewer than 10 percent false positives.
