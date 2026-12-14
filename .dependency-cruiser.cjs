@@ -16,7 +16,11 @@ module.exports = {
       "comment": "An import that does not resolve fails at run time.",
       "from": {},
       "to": {
-        "couldNotResolve": true
+        "couldNotResolve": true,
+        "pathNot": [
+          "^timr-sdk$",
+          "^[.]/spec[.]json$"
+        ]
       }
     },
     {
