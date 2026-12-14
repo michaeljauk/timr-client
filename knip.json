@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {},
+    "packages/*": {
+      "entry": ["scripts/*.{js,mjs}"],
+      "ignore": ["src/generated.ts", "src/commands/generated/**"]
+    }
+  }
+}
